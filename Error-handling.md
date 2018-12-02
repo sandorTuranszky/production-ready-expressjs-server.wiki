@@ -1,5 +1,3 @@
-Welcome to the production-ready-ExpressJs-server wiki!
-
 Currently, server will crash on any developer error. Errors created with `boom.badImplementation(message, data)` set `isDeveloperError: true`. In all other cases, whenever stack trace is available or statusCode is missing, an error is automatically marked as developer error. [BOOM HTTP-friendly error objects](https://github.com/hapijs/boom) is used to decorate errors.
 
 Errors can be handled in a centralized way using Express error handling middleware (must be before the final error handling middleware):
