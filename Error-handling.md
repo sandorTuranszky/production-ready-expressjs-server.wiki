@@ -16,13 +16,13 @@ Documentation on [Error Handling in Express.js](https://expressjs.com/en/guide/e
 
 Various errors and ways they are handled:
 
-1. A simple error thrown synchronously. Express.js will catch this on its own.
+**1. A simple error thrown synchronously. Express.js will catch this on its own.**
 
    ```
    throw new Error('Synchronous Error. Server will crash!');
    ```
 
-2. Asynchronous error. Express.js will catch it only if it is passed to `next(err)`
+**2. Asynchronous error. Express.js will catch it only if it is passed to `next(err)`**
 
    ```
     app.get('/', function (req, res, next) {
@@ -55,7 +55,7 @@ Various errors and ways they are handled:
     });
    ```
 
-3. Unhandled promise rejection
+**3. Unhandled promise rejection**
 
    Whenever a Promise is rejected and no error handler is attached to the promise, 'unhandledRejection' event is emitted.
    This causes server hang for the client (504 Gateway Time-out), but server handles requests from other clients in the meantime. Server does NOT crash.
@@ -89,7 +89,7 @@ Various errors and ways they are handled:
         };
    ```
 
-4. Error handling with `async ... await`
+**4. Error handling with `async ... await`**
 
    Passing an error to Express this way: `return next(boom.badImplementation('Missing id'))` from within an async function ensures, it is handled as expected.
    However throwing an error `throw boom.badImplementation('Missing id')` will raise an `Unhandled Rejection at Promise` warning. Therefore, errors should be thrown inside `try...catch` block to be handled by `catch()`.
@@ -140,7 +140,7 @@ Various errors and ways they are handled:
     };
    ```
 
-5. Error handling and streams
+**5. Error handling and streams**
    Errors emitted by streams should be handled by error event listeners `stream.on('error', (err) => {}`. This gives developers an opportunity to decide how such error should be treated. It is important to note, that `next()` should be called either with an `err` or without it to ensure further error handling by Express error middleware or further code execution or otherwise the process will hang.
    In case if there are no error listeners, error will be handled by Express error middleware as a developer error.
 
@@ -171,7 +171,7 @@ Various errors and ways they are handled:
     };
    ```
 
-6. What happens if async error is not passed to `next()`?
+**6. What happens if async error is not passed to `next()`?**
 
    Consider this case:
 
